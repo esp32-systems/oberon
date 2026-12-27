@@ -76,7 +76,9 @@ static bool _CopyROM(void) {
         if ((rom[i] & 0xF0FFFFFF) == 0x6000000E && (rom[i+1] & 0xF00FFFFF) == 0x40067EF0) { // mov rn,$E0000 : ior rn,rn,$7EF0
             romUsed[i] = (rom[i] & 0xFFFF0000) | (end >> 16);romUsed[i+1] = (rom[i+1] & 0xFFFF0000) | (end & 0xFFFF);found |= 1;
         }
-        if ((rom[i] & 0xF0FFFFFF) == 0x60000008) { romUsed[i] = (rom[i] & 0xFFFF0000) | (middle >> 16);found |= 2; } // mov rn,$80000
+        if ((rom[i] & 0xF0FFFFFF) == 0x60000008 && (rom[i+1] == 0x0E000000 || (rom[i+1] >> 28) == 10)) { // mov rn,$80000 : mov sp,r0, or a store
+            romUsed[i] = (rom[i] & 0xFFFF0000) | (middle >> 16);found |= 2; // (The disk's start is $80000, too.)
+        }
     }
     if (found == 3) return true;
     LOG("This ROM can only have 1MB");

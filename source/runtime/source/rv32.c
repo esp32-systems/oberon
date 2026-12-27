@@ -17,7 +17,10 @@
 //      Whatever a function in C could change on the board is filled with rubbish when one is called.
 //
 
-#include <runtime.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <stdbool.h>
 #include "rv32.h"
 
 #define FUNCTION            (0xF0000000)                                            // Where the function in C is

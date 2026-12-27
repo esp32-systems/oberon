@@ -37,6 +37,8 @@
 //      Code that changes. trnMarks has a byte for each 64 bytes of memory, which isn't 0 if any of them was translated (or
 //      looked at to see what flags matter). A write there goes to _Helper(), and if the very word was, everything is
 //      forgotten. It happens when a module is loaded where another was.
+//      (A program that changes an instruction it is about to do, so that it looks at a flag which it didn't before, may see an
+//      old one. The interpreter wouldn't. Nothing that a compiler makes does that.)
 //
 //      Each block starts with a test of the clocks. A block that hasn't been made yet is left for by three instructions, that
 //      put its address in x5 and call "link". It is made, and the first of the three becomes a jump to it.
