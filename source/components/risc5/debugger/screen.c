@@ -28,12 +28,12 @@
 #include "debugger_local.h"
 
 #define CODE_LINES      (18)                                                        // Disassembly lines
-#define CODE_WIDTH      (33)                                                        // Its text, at most
+#define CODE_WIDTH      (32)                                                        // Its text, at most
 #define MEMORY_TOP      (19)                                                        // Memory rows
 #define MEMORY_LINES    (8)
 #define LEFT_MARGIN     (1)                                                         // A blank column each side,
 #define TOP_MARGIN      (1)                                                         // and a blank row above and below.
-#define REGISTERS       (42)                                                        // Where the registers start
+#define REGISTERS       (41)                                                        // Where the registers start
 
 DBGCELL dbgGrid[GRID_HEIGHT][GRID_WIDTH];                                           // What is shown,
 uint8_t dbgRowShift[GRID_HEIGHT];
@@ -100,17 +100,17 @@ void DBGDrawScreen(void) {
     for (int i = 0;i < 16;i++) {
         char name[4];
         snprintf(name,sizeof(name),"R%-2d",i);
-        _Register(REGISTERS + (i / 8) * 12,i % 8,(i < 12) ? name : names[i - 12],cpu->r[i],8);
+        _Register(REGISTERS + (i / 8) * 13,i % 8,(i < 12) ? name : names[i - 12],cpu->r[i],8);
     }
     _Register(REGISTERS,9,"PC ",cpu->pc,6);
-    _Register(REGISTERS + 12,9,"H  ",cpu->h,8);
+    _Register(REGISTERS + 13,9,"H  ",cpu->h,8);
     const uint32_t flags = RISC5GetFlags(cpu);
     for (int i = 0;i < 4;i++) buffer[i] = (flags & (0x80000000 >> i)) ? "NZCV"[i] : '-';
     buffer[4] = '\0';
     _Text(REGISTERS,10,"FL",DBG_ADDRESS,DBG_BACKGROUND);
     _Text(REGISTERS + 4,10,buffer,DBG_DATA,DBG_BACKGROUND);
-    if (cpu->isEnabled) _Text(REGISTERS + 12,10,"INT ON",DBG_HIGHLIGHT,DBG_BACKGROUND);
-    if (cpu->isInside) _Text(REGISTERS + 12,11,"IN AN INT",DBG_HIGHLIGHT,DBG_BACKGROUND);
+    if (cpu->isEnabled) _Text(REGISTERS + 13,10,"INT ON",DBG_HIGHLIGHT,DBG_BACKGROUND);
+    if (cpu->isInside) _Text(REGISTERS + 13,11,"IN AN INT",DBG_HIGHLIGHT,DBG_BACKGROUND);
     _Text(REGISTERS,13,"BP",DBG_ADDRESS,DBG_BACKGROUND);                            // The breakpoint, if there is one.
     if (dbg.breakpoint >= 0) _Hex(REGISTERS + 4,13,dbg.breakpoint,6,DBG_DATA,DBG_BACKGROUND);
     else _Text(REGISTERS + 4,13,"------",DBG_DATA,DBG_BACKGROUND);
@@ -119,7 +119,7 @@ void DBGDrawScreen(void) {
         const char *name = "";
         buffer[0] = '\0';
         dbgMachine.info(i,&name,buffer);
-        const int column = REGISTERS + (i / 3) * 12;
+        const int column = REGISTERS + (i / 3) * 13;
         _Text(column,15 + i % 3,name,DBG_ADDRESS,DBG_BACKGROUND);
         _Text(column + 4,15 + i % 3,buffer,DBG_DATA,DBG_BACKGROUND);
     }

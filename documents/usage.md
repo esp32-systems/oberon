@@ -21,9 +21,10 @@ Pressing a second button while the first is held does more. Oberon calls these i
 | Right, selecting | Middle | Copies what is selected to the caret |
 | Right, selecting | Left | Deletes what is selected |
 | Left | Middle | Copies the last selection to there |
+| Left | Right | Gives the last selection the font of the text there |
 | Middle, on a command | Left | Loads the module again first, if it was changed |
 
-The strip at the left of a text scrolls it : the left button brings that line to the top, the right button goes back, and the middle button goes to that part of the text.
+The strip at the left of a text scrolls it : the left button brings that line to the top, the right button goes back, and the middle button goes to that part of the text. The middle button and then the left goes to the end, and with the right to the start.
 
 ## To begin with
 
@@ -31,7 +32,7 @@ The strip at the left of a text scrolls it : the left button brings that line to
 - **Look at a file** : select the start of its name with the right button, and do `Edit.Open ^`. The `^` means "what is selected". Or click at the end of a text, type `Edit.Open Hilbert.Mod`, and do that.
 - **See what files there are** : select the `*` of `*.Mod`, and do `System.Directory ^`.
 - **Change one, and keep it** : `Edit.Store`, in its title.
-- **Compile it** : click on its title with the left button, press F1 there to mark it with a star, and do `ORP.Compile @`. Or do `ORP.Compile Hilbert.Mod~`, with the name. `/s` after either is needed if what it exports has changed.
+- **Compile it** : put the pointer in its text, press F1, which marks it with a star, and do `ORP.Compile @`. Or do `ORP.Compile Hilbert.Mod~`, with the name. `/s` after either is needed if what it exports has changed.
 - `~` ends a list of names.
 
 [Using Oberon](https://people.inf.ethz.ch/wirth/ProjectOberon/UsingOberon.pdf), by Wirth, is a few pages, and has all of this and more. So do the books, at https://people.inf.ethz.ch/wirth/ProjectOberon/index.html.

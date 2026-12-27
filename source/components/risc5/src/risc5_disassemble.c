@@ -58,6 +58,6 @@ int RISC5Disassemble(uint32_t ir,uint32_t address,char *buffer,int size) {
         const uint32_t to = (address + 4 + ((uint32_t)((int32_t)(ir << 8) >> 8) << 2)) & RISC5_MASK;
         return snprintf(buffer,size,"b%s%s $%06X",v ? "l" : "",condition,(unsigned)to);
     }
-    if (v && (ir & 0xFFFFF0) != 0) return snprintf(buffer,size,"bl%s %s ; %u.%u",condition,c,(unsigned)((ir >> 8) & 0xFFFF),(unsigned)((ir >> 4) & 15));
+    if (v && (ir & 0xFFFFF0) != 0) return snprintf(buffer,size,"bl%s %s ; trap %u at %u",condition,c,(unsigned)((ir >> 4) & 15),(unsigned)((ir >> 8) & 0xFFFF));
     return snprintf(buffer,size,"b%s%s %s",v ? "l" : "",condition,c);
 }
