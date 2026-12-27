@@ -2,7 +2,7 @@
 
 For whoever picks this up. Read it first, then `plans.md`.
 
-**It works on the PC**, with Oberon used, its compiler too. It isn't on the board yet, and isn't released.
+**It works, on the PC and the board**, at real speed, with Oberon used, its compiler too : `../validation.md`. It isn't on GitHub, and isn't released. Nobody has used it by hand yet : `../todo.md`.
 
 ## The rules
 

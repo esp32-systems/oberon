@@ -13,5 +13,5 @@ What there is to do, in order. Each is ticked as it is done.
 - [x] The serial port, with PCLink1
 - [x] Files in and out of a disk, on the PC
 - [x] Tests, and the documents
-- [ ] The Windows version, tried
-- [ ] The board : tried, and its speed measured
+- [x] The Windows version, tried under Wine
+- [x] The board : tried, and its speed measured

@@ -2,7 +2,7 @@
 // *******************************************************************************************
 //
 //      Name :      screen.c
-//      Purpose :   TMS9900 debugger : the screen, as a grid of characters.
+//      Purpose :   RISC5 debugger : the screen, as a grid of characters.
 //      Date :      26th December 2026
 //      Author :    Paul Robson (paul@robsons.org.uk) and claude.ai
 //

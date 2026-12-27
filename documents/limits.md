@@ -9,10 +9,12 @@
 
 ## What differs
 
+- **A disk that can't be written** makes Oberon report a trap in Kernel, when it stores.
 - **The disk answers at once**, so starting and storing are quicker than they were.
 - **The processor waits 1 clock in 15 for the picture**, on average, which is right over a line, but not exactly when. Its other times are those of Wirth's design. They weren't measured on a real one.
 - **An interrupt is seen up to a millisecond late.** Oberon doesn't use them.
 - **On the board, a program that changes an instruction just before it does it**, so that it looks at a flag which it didn't before, can see an old flag. Nothing that the compiler makes does that.
+- **Turbo on the board draws every other frame**, and is 1.7 to 4.6 times as fast, depending on what is done. Reading the ports is what is slow, and Oberon does that all the time when it waits.
 - **The pointer stops at the edges.** A real one's counts went round.
 
 ## Sizes of screen and memory

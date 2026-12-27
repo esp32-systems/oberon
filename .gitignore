@@ -52,5 +52,3 @@ source/runtime/storage/
 #
 disks/
 /roms/
-source/tests/sanity/loops.c
-source/tests/sanity/dormann.c
