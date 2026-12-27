@@ -159,6 +159,10 @@ static void _Keys(void) {
             dbg.breakpoint = (dbg.breakpoint == (int32_t)(dbg.codeAddress & ~3)) ? -1 : (int32_t)(dbg.codeAddress & ~3);
             changed = true;
         }
+        if (PRESSED(KEY_UP) || PRESSED(KEY_DOWN)) {                                 // The memory, a screen up or down.
+            dbg.dataAddress = (dbg.dataAddress + (PRESSED(KEY_UP) ? -0x80 : 0x80)) & RISC5_MASK;
+            changed = true;
+        }
         bool showing = !keys[KEY_TAB];                                              // TAB held : the display.
         if (showing != dbg.showing) { dbg.showing = showing;changed = true; }
     }
