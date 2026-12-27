@@ -438,7 +438,8 @@ def SavePNG(name,rows):
 # *******************************************************************************************
 
 def Stats(link):                                                                # us, cycles, us busy, frames, drawn, memory
-    return [int(v,16) for v in link.Command("STATS").split()]
+    values = [int(v,16) for v in link.Command("STATS").split()]
+    return values if len(values) > 5 else values[:4] + [ values[3] ] + values[4:] # (Two of them don't say how many were drawn.)
 
 def Tasks(link):                                                                # name : (core, us since the last time)
     reply = link.Command("TASKS")
@@ -471,7 +472,7 @@ def Measure(link,seconds,speed,cores):
         if paused:
             link.Command("PAUSE")
     us,cycles,busy,frames,drawn = [b[i] - a[i] for i in range(5)]
-    real = b[6] / 1e6 if len(b) > 6 else RealRate(link)
+    real = 1e6 / b[6] if len(b) > 6 else RealRate(link)
     print("{0} for {1:.1f} seconds".format(SpeedName(speed),us / 1e6))
     print("  Frames          : {0:.1f} a second ({1:.2f} times real speed), {2:.1f} of them drawn".format(
         frames * 1e6 / us,frames * 1e6 / us / real,drawn * 1e6 / us))
@@ -561,7 +562,8 @@ ALIASES = { "cartridge":"cart","program":"start","play":"try","text":"screen" } 
 HAS = "regs type load"                                                          # The optional ones that a machine has
 
 #
-#       What follows it is a command : how it is used, what it does, and how many words it takes.
+#       What follows it is a command : how it is used, what it does, and how many words it takes. One that is used
+#       in several ways has a line of each for each of them.
 #
 def Command(usage,text,group = "machine",words = (0,0)):
     def Add(function):
@@ -897,22 +899,35 @@ for name in OPTIONAL:
     if name not in COMMANDS and (name in HAS.split() or (name == "roms" and ROMS) or (name in ("disk","eject") and DRIVES)):
         COMMANDS[name] = OPTIONAL[name]
 
-def Help():
-    lines = [ "commands:" ]
+def HelpGroups():                                                               # The commands, in groups, for this machine
     settings = { "ROMS":ROMS,"DRIVES":" ".join(DRIVES),"REGISTERS":" ".join(REGISTERS),"JOYSTICK":" ".join(JOYSTICK),
                  "MEMORIES":" | ".join(k + (" <n>" if "{0" in v[0] else "") for k,v in MEMORIES.items()),
                  "KINDS":"".join(" ; {0} : {1}".format(k,v[2]) for k,v in MEMORIES.items()) }
+    groups = []
     for group in GROUPS:
-        for _,usage,text,_,_,_ in [ c for c in COMMANDS.values() if c[0] == group ]:
+        commands = []
+        lines = [ pair for c in COMMANDS.values() if c[0] == group for pair in zip(c[1].split("\n"),c[2].split("\n")) ]
+        for usage,text in lines:                                                # (Some have several, a line for each.)
             for name,value in settings.items():
                 usage = usage.replace("[{" + name + "}] ","[" + value + "] " if value else "")
                 text = text.replace("{" + name + "}",value)
+            commands.append((usage,text))
+        if commands: groups.append((group,commands))
+    return groups
+
+def OldWords():
+    return sorted((o,n) for o,n in ALIASES.items() if n.split()[0] in COMMANDS and o not in COMMANDS)
+
+def Help():
+    lines = [ "commands:" ]
+    for _,commands in HelpGroups():
+        for usage,text in commands:
             first = "  {0:<29} ".format(usage)
             if len(first) > 32: lines.append(first.rstrip());first = " " * 32
             lines += textwrap.wrap(text,100,initial_indent = first,subsequent_indent = " " * 32) or [ first.rstrip() ]
         lines.append("")
-    old = sorted("{0} ({1})".format(o,n) for o,n in ALIASES.items() if n.split()[0] in COMMANDS and o not in COMMANDS)
-    lines += textwrap.wrap("old words that still work : " + ", ".join(old),100,subsequent_indent = "  ") + [ "" ]
+    old = [ "{0} ({1})".format(o,n) for o,n in OldWords() ]
+    if old: lines += textwrap.wrap("old words that still work : " + ", ".join(old),100,subsequent_indent = "  ") + [ "" ]
     return "\n".join(lines) + "numbers are hex ($ or 0x may go before them, # for decimal), but counts of frames and seconds are decimal."
 
 def Main():
@@ -943,7 +958,7 @@ def Run(link,words,args = None):
     if command not in COMMANDS:
         raise ControlError("Unknown command {0} (-h for the commands)".format(command))
     _,usage,_,low,high,function = COMMANDS[command]
-    Need(words,low,high,usage.replace("[{MEMORIES}] ",""))
+    Need(words,low,high,usage.replace("[{MEMORIES}] ","").replace("\n","\n        "))
     function(link,Storage(link),words,args)
 
 if __name__ == "__main__":
