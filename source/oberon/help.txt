@@ -1,7 +1,7 @@
   -disk <path>      the disk, on the storage : .dsk or .img
   -memory <mb>      1, 2, 4 or 8
   -screen <s>       full (1280 x 720) or real (1024 x 768)
-  -shown <s>        exact or whole : how 1024 x 768 is shown
+  -shown <s>        exact, whole or tall : how 1024 x 768 is shown
   -serial           start from the serial port, and not the disk
   -turbo            the CPU as fast as it will go
   -translated       run the board's translated code, which is a test, and slow
@@ -12,4 +12,5 @@
   -type <text>      type this, 2 seconds after it starts : \n is RETURN
 
 Print Screen is the menu, and Scroll Lock the debugger. Ctrl-Escape turns it off and on, and Pause is
-its reset button. Ctrl-F12 is turbo. ALT is the mouse's middle button.
+its reset button. Ctrl-F12 is turbo. Turning the
+wheel, SHIFT and the left button, or ALT, is the mouse's middle button.

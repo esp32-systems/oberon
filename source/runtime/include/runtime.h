@@ -28,6 +28,7 @@
 #define __in_flash()
 
 void SYSOpen(bool headless);
+void SYSSetWindowSize(int width,int height);
 bool SERListen(int port);
 bool SERListenUart(int port);
 void SYSSetArguments(int argc,char *argv[]);                                        // For COMArgument()                                                           // -control : the serial link is TCP

@@ -48,7 +48,7 @@ Numbers are in hex (`$` or `0x` may go before them, `#` for decimal), but counts
 | `bench [seconds]` | run flat out for a time (default 10) : its speed |
 | `cores [seconds] [speed]` | what each core is doing (default : 10 seconds, real speed) |
 | `button` | its reset button : what is in the memory stays |
-| `set <what> [n]` | a setting, or change it. memory : 1, 2, 4 or 8 megabytes, when it restarts ; screen : 0 is 1280 x 720, 1 is 1024 x 768, when it restarts ; shown : how 1024 x 768 is : 0 dot for dot, 1 all of it ; colours : 0 to 3 ; switches : the board's eight : 1 starts from the serial port, 128 is black on white ; leds : (only to look at) |
+| `set <what> [n]` | a setting, or change it. memory : 1, 2, 4 or 8 megabytes, when it restarts ; screen : 0 is 1280 x 720, 1 is 1024 x 768, when it restarts ; shown : how 1024 x 768 is : 0 dot for dot, 1 all of it, 2 on a display of 1152 x 864, when it restarts ; colours : 0 to 3 ; switches : the board's eight : 1 starts from the serial port, 128 is black on white ; leds : (only to look at) |
 | `turbo [0 \| 1]` | the CPU faster than the real one |
 | `profile [core] [lines]` | where the board's time goes, by function or line, over 2 seconds |
 

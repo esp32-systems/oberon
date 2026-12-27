@@ -33,7 +33,7 @@ START_DIRECTORY = "/oberon"
 DRIVES = { "0":"0" }
 
 SETTINGS = { "memory":"1, 2, 4 or 8 megabytes, when it restarts","screen":"0 is 1280 x 720, 1 is 1024 x 768, when it restarts",
-             "shown":"how 1024 x 768 is : 0 dot for dot, 1 all of it","colours":"0 to 3","switches":"the board's eight : 1 starts from the "
+             "shown":"how 1024 x 768 is : 0 dot for dot, 1 all of it, 2 on a display of 1152 x 864, when it restarts","colours":"0 to 3","switches":"the board's eight : 1 starts from the "
              "serial port, 128 is black on white","leds":"(only to look at)" }
 BUTTONS = { "left":1,"right":2,"middle":4 }
 

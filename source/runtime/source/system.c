@@ -59,6 +59,8 @@ void SYSOpen(bool isHeadless) {
 }
 
 
+void SYSSetWindowSize(int width,int height) { if (mainWindow != NULL) SDL_SetWindowSize(mainWindow,width,height); }
+
 static int isRunning = -1;                                                          // Is app running
 
 /**

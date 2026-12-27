@@ -125,8 +125,14 @@ static void _ChangeMemory(int direction) {
 
 static void _Screen(char *buffer,int size) { snprintf(buffer,size,"%s",(VIDGetScreen() == SCREEN_FULL) ? "1280 x 720" : "1024 x 768"); }
 static void _ChangeScreen(int direction) { VIDSetScreen((VIDGetScreen() + 1) % SCREENS);_Say("Restart it now"); }
-static void _Shown(char *buffer,int size) { snprintf(buffer,size,"%s",(VIDGetShown() == SHOWN_EXACT) ? "Dot for dot" : "All of it"); }
-static void _ChangeShown(int direction) { VIDSetShown((VIDGetShown() + 1) % SHOWNS); }
+static void _Shown(char *buffer,int size) {
+    static const char *names[SHOWNS] = { "Dot for dot","All of it","On 1152 x 864" };
+    snprintf(buffer,size,"%s",names[VIDGetShown()]);
+}
+static void _ChangeShown(int direction) {
+    VIDSetShown((VIDGetShown() + direction + SHOWNS) % SHOWNS);
+    if (!VIDDisplayIsRight()) _Say("Restart it now");
+}
 static void _Colours(char *buffer,int size) {
     static const char *names[COLOURS] = { "Black, white","Paper","Soft","Green" };
     snprintf(buffer,size,"%s",names[VIDGetColours()]);

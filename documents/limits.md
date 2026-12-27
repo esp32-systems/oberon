@@ -21,7 +21,7 @@
 
 - **1280 x 720 and more than 1MB need a `Display` that knows about them**, as the one on the disk that comes with this does. With Wirth's own disk and 1MB, the emulator notices, and shows 1024 x 768. With Wirth's own and more memory, nothing is seen : choose 1MB.
 - **With 1024 x 768 and more than 1MB**, the picture isn't at its usual address. The disk's own programs don't mind.
-- **"All of it" isn't sharp.** 16 dots are shown as 15.
+- **"All of it" isn't sharp.** 16 dots are shown as 15. "On 1152 x 864" is, if the monitor can show that.
 
 ## Oberon's own ways
 

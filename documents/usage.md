@@ -12,7 +12,12 @@ It is the computer of Project Oberon (2013) : a RISC5 processor at 25MHz, 1MB of
 | Middle | Do | Runs the command that is under the pointer |
 | Right | Select | Hold it, and drag to select some of the text |
 
-**Alt is the middle button too**, for a mouse with two buttons or a laptop. Pushing the wheel is as well.
+Few mice have a good middle button, so there are other ways to do it, each as good :
+
+- **Turn the wheel** a notch, either way : that is one click of the middle button, where the pointer is. However far you turn it at once, it is one click. Let it rest for a third of a second before the next.
+- **Hold Shift, and click the left button.**
+- **Alt**, by itself, is the button for as long as you hold it down.
+- Push the wheel, if yours does that well.
 
 Pressing a second button while the first is held does more. Oberon calls these interclicks :
 
@@ -32,7 +37,7 @@ The strip at the left of a text scrolls it : the left button brings that line to
 - **Look at a file** : select the start of its name with the right button, and do `Edit.Open ^`. The `^` means "what is selected". Or click at the end of a text, type `Edit.Open Hilbert.Mod`, and do that.
 - **See what files there are** : select the `*` of `*.Mod`, and do `System.Directory ^`.
 - **Change one, and keep it** : `Edit.Store`, in its title.
-- **Compile it** : put the pointer in its text, press F1, which marks it with a star, and do `ORP.Compile @`. Or do `ORP.Compile Hilbert.Mod~`, with the name. `/s` after either is needed if what it exports has changed.
+- **Compile it** : select the start of its text, the word `MODULE`, with the right button, and do `ORP.Compile @`. The `@` means "from the selection". The star isn't used. Or do `ORP.Compile Hilbert.Mod~`, with the name, which compiles the file on the disk. The log says what was compiled, and how big it is : if it only says `OR Compiler`, nothing was selected. `/s` after either is needed if what it exports has changed.
 - `~` ends a list of names.
 
 [Using Oberon](https://people.inf.ethz.ch/wirth/ProjectOberon/UsingOberon.pdf), by Wirth, is a few pages, and has all of this and more. So do the books, at https://people.inf.ethz.ch/wirth/ProjectOberon/index.html.
@@ -57,6 +62,20 @@ The emulator has some for itself :
 | Pause | Its reset button : Oberon starts again, but what is in the memory stays. For a program that won't stop |
 | Ctrl-F12 | Turbo |
 
+## The debugger
+
+| | |
+| --- | --- |
+| Scroll Lock | Stop, and run again |
+| F5, Escape | Run |
+| F7, F8 | One instruction, or over a call |
+| F9 | A breakpoint at the top line, or none |
+| F2 | Back to where it is |
+| F1 | Restart |
+| 0-9, A-F | The code's address. With Shift, the memory's |
+| Up, Down | The memory, a screenful back or on |
+| Tab, held | The picture |
+
 ## The menu
 
 Arrow keys move and change, and Return chooses. What you choose is kept in `oberon.cfg`, which is in `/oberon` on the board. In a list, a letter goes to the next name that starts with it.
@@ -65,7 +84,10 @@ Arrow keys move and change, and Return chooses. What you choose is kept in `ober
 - **Disk** : put another one in, and restart. **New disk** makes a new copy of the one that came with it, called `disk1.dsk` and so on. See `files.md`.
 - **Start from** : "Serial port" starts it from another computer, and not from the disk, as switch 0 of the real board did.
 - **Screen** : 1280 x 720 fills the display, dot for dot. 1024 x 768 is the real one's. It needs a restart.
-- **1024 x 768 is shown** : the display has only 720 lines. "Dot for dot" is sharp, and the picture moves up or down by 48 lines when the pointer goes to the bottom or top. "All of it" is a little smaller, and softer.
+- **1024 x 768 is shown** : how it is fitted on the display, which usually has only 720 lines.
+    - "Dot for dot" is sharp, and the picture moves up or down by 48 lines when the pointer goes to the bottom or top.
+    - "All of it" is a little smaller, and softer.
+    - "On 1152 x 864" is all of it, and sharp, with a black border. The display itself changes to 1152 x 864 at 60Hz, so your monitor has to be able to show that. It needs a restart, and on the board the whole program starts again. If the monitor stays blank, take the card out, and delete `/oberon/oberon.cfg` on another computer.
 - **Colours** and **Background** are how the dots look. Oberon has only two colours.
 - **Memory** : 1MB is the real one's. It needs a restart.
 - **CPU** : "Turbo" gives it all the time that there is. Compiling is quicker.
@@ -84,7 +106,7 @@ It needs a C compiler, CMake and SDL3. The pointer is the PC's own. What is copi
 | --- | --- |
 | `-disk <path>` | The disk, on the storage |
 | `-memory <n>` | 1, 2, 4 or 8 megabytes |
-| `-screen <s>` `-shown <s>` | `full` or `real`, and `exact` or `whole` |
+| `-screen <s>` `-shown <s>` | `full` or `real`, and `exact`, `whole` or `tall` (on a display of 1152 x 864) |
 | `-serial` | Start from the serial port |
 | `-turbo` | The CPU as fast as there is time for |
 | `-speed <n>` | Times real speed, 1 to 16. 0 is flat out |

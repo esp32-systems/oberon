@@ -47,28 +47,55 @@ static const struct {
 #define SETTINGS        ((int)(sizeof(settings) / sizeof(settings[0])))
 
 /**
+ * @brief      Read the file.
+ *
+ * @return     false if there is none.
+ */
+static bool _Read(char *data) {
+    const int32_t h = STGIsAvailable() ? FSOpenMode(FILE_NAME,FSMODE_READ) : -1;
+    if (h < 0) return false;
+    const int32_t size = FSRead(h,data,FILE_SIZE);
+    FSClose(h);
+    data[size < 0 ? 0 : size] = '\0';
+    return true;
+}
+
+static void _Set(const char *name,int number) {
+    for (int i = 0;i < SETTINGS;i++)
+        if (strcmp(name,settings[i].name) == 0 && number >= settings[i].low && number <= settings[i].high) settings[i].set(number);
+}
+
+/**
+ * @brief      Only those that say what size the display is to be, as that is chosen before anything else is started.
+ */
+void SETLoadDisplay(void) {
+    char data[FILE_SIZE+1];
+    if (!_Read(data)) return;
+    for (char *line = strtok(data,"\r\n");line != NULL;line = strtok(NULL,"\r\n")) {
+        char *value = strchr(line,' ');
+        if (value == NULL) continue;
+        *value++ = '\0';
+        if (strcmp(line,"screen") == 0 || strcmp(line,"shown") == 0) _Set(line,atoi(value));
+    }
+}
+
+/**
  * @brief      Read the settings, if there are any, and put the disk in : the one they say, or the usual one, which is made
  *             if it isn't there. The storage must have been started.
  */
 void SETLoad(void) {
     char data[FILE_SIZE+1];
     bool hasDisk = false;
-    const int32_t h = STGIsAvailable() ? FSOpenMode(FILE_NAME,FSMODE_READ) : -1;
-    if (h >= 0) {
-        const int32_t size = FSRead(h,data,FILE_SIZE);
-        FSClose(h);
-        data[size < 0 ? 0 : size] = '\0';
+    if (_Read(data)) {
         for (char *line = strtok(data,"\r\n");line != NULL;line = strtok(NULL,"\r\n")) {
             char *value = strchr(line,' ');
             if (value == NULL) continue;
             *value++ = '\0';
-            const int number = atoi(value);
             if (strcmp(line,"disk") == 0) {
                 hasDisk = CRDInsert((strcmp(value,"-") == 0) ? "" : value);
                 if (!hasDisk) LOG("There is no %s",value);
             }
-            for (int i = 0;i < SETTINGS;i++)
-                if (strcmp(line,settings[i].name) == 0 && number >= settings[i].low && number <= settings[i].high) settings[i].set(number);
+            _Set(line,atoi(value));
         }
     }
     if (!hasDisk && (!CRDMakeUsual() || !CRDInsert(CRD_USUAL))) LOG("There is no disk");

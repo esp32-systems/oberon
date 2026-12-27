@@ -5,7 +5,7 @@
 - Turbo : the processor as fast as there is time for.
 - Any number of disks, chosen from a menu, and a new one when it is wanted.
 - The board's own clipboard, or the PC's.
-- Alt is the middle button, for a mouse with two.
+- Turning the wheel, Shift and the left button, or Alt, is the middle button, as many mice haven't got a good one.
 - The serial port doesn't lose a byte if it isn't read at once.
 - A debugger, and `control.py`, which works it from a script.
 - `oberondisk.py`, which copies files to and from a disk on the PC.

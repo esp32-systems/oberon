@@ -37,6 +37,7 @@
 //      BUTTON                      Its reset button
 //      TYPE <text>                 OK <n> : type it, and how many are left to type. With nothing, only that
 //      MOUSE <dx> <dy> [<buttons>] Move it, right and down, with buttons held : 1 left, 2 right, 4 middle
+//                                  A fourth number turns its wheel that many clicks
 //      POINT <x> <y> [<buttons>]   The same, to a place in the machine's picture, from the top left
 //      WHERE                       OK <x> <y> <width> <height> : the pointer, and the picture's size
 //      DISK 0 [<name>]             OK <name> : what is in, or put one in, or - for none
@@ -94,7 +95,7 @@ static uint32_t lastCommand;
 //
 // *******************************************************************************************
 
-static char *arguments[4];
+static char *arguments[5];
 static int argumentCount;
 
 static int _Digit(char c) {
@@ -350,9 +351,10 @@ static void _Buttons(int n) {                                                   
 }
 
 static void _Mouse(void) {
-    uint32_t x,y;
+    uint32_t x,y,wheel;
     if (!_Number(1,&x) || !_Number(2,&y)) { _Error("arguments",0);return; }
     INTMoveMouse((int16_t)x,(int16_t)y);_Buttons(3);
+    if (_Number(4,&wheel)) INPTurnWheel((int16_t)wheel);
     _Reply("OK");
 }
 
@@ -510,7 +512,7 @@ static void _Line(void) {
 static void _Execute(void) {
     argumentCount = 0;                                                              // Split into words.
     char *p = command;
-    while (*p != '\0' && argumentCount < 4) {
+    while (*p != '\0' && argumentCount < (int)(sizeof(arguments) / sizeof(arguments[0]))) {
         while (*p == ' ') p++;
         if (*p == '\0') break;
         arguments[argumentCount++] = p;

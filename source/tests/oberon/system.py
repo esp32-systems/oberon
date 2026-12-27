@@ -70,6 +70,16 @@ class Machine:
         while self.Do("STATUS").split()[1] != "0": time.sleep(0.005)
     def Click(self,x,y,buttons = 4):                                            # 1 left, 2 right, 4 middle
         for b in (0,buttons,0): self.Do("POINT","{0:X}".format(x),"{0:X}".format(y),str(b));self.Run(6)
+    def ShiftClick(self,x,y,isEarly):                                           # isEarly : Shift is let go of first
+        place = "{0:X}".format(x),"{0:X}".format(y)
+        self.Do("POINT",*place,"0");self.Do("KEYS","2");self.Run(6)
+        self.Do("POINT",*place,"1");self.Run(6)
+        if isEarly: self.Do("KEYS","0");self.Run(6)
+        self.Do("POINT",*place,"0");self.Run(6);self.Do("KEYS","0");self.Run(6)
+    def Wheel(self,x,y,*turns):                                                 # Each a frame or two after the last
+        self.Do("POINT","{0:X}".format(x),"{0:X}".format(y),"0");self.Run(6)
+        for n in turns: self.Do("MOUSE","0","0","0","{0:X}".format(n & 0xFFFF));self.Run(2)
+        self.Run(40)
     def Type(self,text):
         for at in range(0,len(text),1000):
             self.Do("TYPE",text[at:at + 1000].encode("latin-1").hex())
@@ -81,11 +91,11 @@ class Machine:
     def Close(self):
         self.link.close();self.process.terminate();self.process.wait()
 
-def Batch(program,storage,frames,*options):
+def Batch(program,storage,frames,*options,size = 1280 * 720):
     shot,dump = os.path.join(storage,"shot"),os.path.join(storage,"dump")
     r = subprocess.run([ program,"-storage",storage,"-headless","-speed","0","-frames",str(frames),"-screenshot",shot,"-dump",dump,*options ],
                        stdout = subprocess.DEVNULL)
-    return r.returncode,open(shot,"rb").read()[-1280 * 720 * 3:],open(dump,"rb").read()
+    return r.returncode,open(shot,"rb").read()[-size * 3:],open(dump,"rb").read()
 
 def PartTwo(work,program,source,Check):
     sys.path.insert(0,os.path.join(source,"scripts"))
@@ -109,6 +119,45 @@ def PartTwo(work,program,source,Check):
     _,whole,_ = Batch(program,card,200,"-screen","real","-shown","whole")
     Check("1024 x 768, all of it",whole[300 * 3840:300 * 3840 + 480] == BLACK * 160 and whole[300 * 3840 + 480:300 * 3840 + 1500] == WHITE * 340 and
           len(set(whole[i] for i in range(20 * 3840 + 2300,40 * 3840))) > 30)                      # (Greys)
+
+    real,wide = lambda y : exact[y * 3840 + 384:(y + 1) * 3840 - 384],1152 * 3
+    _,tall,_ = Batch(program,card,200,"-screen","real","-shown","tall",size = 1152 * 864)
+    Check("1024 x 768, on 1152 x 864",len(tall) == wide * 864 and tall[:48 * wide] == BLACK * (48 * 1152) == tall[-48 * wide:] and
+          all(tall[(y + 48) * wide:(y + 49) * wide] == BLACK * 64 + real(y) + BLACK * 64 for y in range(700)))
+
+    def Picture(m):                                                             # Its lines, as control.py has them
+        rows = []
+        while True:
+            try: reply = m.Do("LINE","{0:X}".format(len(rows)))
+            except Exception: return rows
+            rows.append(rows[-1] if reply == "=" else b"".join(bytes.fromhex(reply[i+3:i+9]) * int(reply[i:i+3],16) for i in range(0,len(reply),9)))
+    m = Machine(program,card)
+    sizes = []
+    for settings in ((1,2),(1,0),(1,2),(0,2)):                                  # To and from it, while it runs
+        m.Do("SET","SCREEN",str(settings[0]));m.Do("SET","SHOWN",str(settings[1]));m.Do("RESET");m.Run(200)
+        rows = Picture(m);sizes.append((len(rows[0]) // 3,len(rows)))
+        if settings == (1,2) and len(sizes) == 1:
+            m.Do("POINT","0","0","0");m.Run(10);corner = Picture(m)
+            m.Do("POINT","3FF","2FF","0");m.Run(10);other = Picture(m)
+    Check("The display changes its size at a restart",sizes == [ (1152,864),(1280,720),(1152,864),(1280,720) ])
+    Check("The pointer gets to its corners, and nothing is drawn outside",corner[48] != other[48] and corner[815] != other[815] and
+          all(p[y] == BLACK * 1152 for p in (corner,other) for y in (0,47,816,863)) and
+          all(l[:192] == BLACK * 64 == l[-192:] for p in (corner,other) for l in p))
+    m.Close()
+
+    m = Machine(program,card)                                                   # The middle button's other ways
+    m.Click(1100,700,1)
+    m.Type("Edit.Open Hilbert.Mod~\nSystem.DeleteFiles W1~\n" + "".join("System.CopyFiles Hilbert.Mod => W{0}~\n".format(n) for n in (1,2,3)))
+    has = lambda name : name in oberondisk.Disk(usual).files
+    m.Click(850,577,1);m.Settle()
+    Check("The left button does no command",not has("W1"))
+    m.ShiftClick(850,577,False);m.Settle();first = has("W1")
+    m.ShiftClick(850,589,True);m.Settle()
+    Check("Shift and the left button do, whichever is let go of first",first and has("W2"))
+    m.Wheel(850,565,1);m.Settle();first = has("W1")
+    m.Wheel(850,601,-1);m.Settle()
+    Check("So does the wheel, either way",not first and has("W3"))
+    m.Close()
 
     m = Machine(program,card,"-uart")
     m.Click(1100,700,1)

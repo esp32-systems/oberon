@@ -301,6 +301,29 @@ bool esp_lcd_panel_lt8912b_is_ready(esp_lcd_panel_t *panel);
     }
 
 /**
+ * @brief Video timing configuration structure (1152x864 60Hz) : 80MHz / (1504 x 887) = 59.97Hz. The usual one needs
+ *        81.6MHz, which the chip can't make. The parts of a line are multiples of 32, as for 50Hz.
+ */
+#define ESP_LCD_LT8912B_VIDEO_TIMING_1152x864_60Hz() \
+    {                               \
+        .hfp            = 64,       \
+        .hs             = 128,      \
+        .hbp            = 160,      \
+        .hact           = 1152,     \
+        .htotal         = 1504,     \
+        .vfp            = 1,        \
+        .vs             = 3,        \
+        .vbp            = 19,       \
+        .vact           = 864,      \
+        .vtotal         = 887,      \
+        .h_polarity     = 1,        \
+        .v_polarity     = 0,        \
+        .vic            = 0,        \
+        .aspect_ratio   = LT8912B_ASPECT_RATION_4_3, \
+        .pclk_mhz       = 80,       \
+    }
+
+/**
  * @brief Video timing configuration structure (1280x800 60Hz)
  *
  */

@@ -137,12 +137,15 @@ int CLPGet(const char **text);                                                  
 
 // oberon_video.c
 enum { SCREEN_FULL,SCREEN_REAL,SCREENS };                                           // 1280 x 720, or 1024 x 768
-enum { SHOWN_EXACT,SHOWN_WHOLE,SHOWNS };                                            // 1024 x 768 : each dot is one, and it moves ; or smaller
+enum { SHOWN_EXACT,SHOWN_WHOLE,SHOWN_TALL,SHOWNS };                                 // 1024 x 768 : each dot is one, and it moves ; smaller ; or
+                                                                                    // each is one, on a display of 1152 x 864
 enum { COLOURS_REAL,COLOURS_PAPER,COLOURS_SOFT,COLOURS_GREEN,COLOURS };
 #define VID_REAL_ADDRESS    (0xE7F00)                                               // Where 1024 x 768 is
 #define VID_REAL_WIDTH      (1024)
 #define VID_REAL_HEIGHT     (768)
 bool VIDInitialise(void);
+bool VIDDisplayIsRight(void);                                                       // false : what is wanted needs the display's other size
+bool VIDChooseDisplay(void);                                                        // Give it that size. The board can only before it is started
 void VIDFrame(void);                                                                // Draw what has changed
 bool VIDReady(void);
 bool VIDHasWorker(void);                                                            // The other core draws, and writes the disk

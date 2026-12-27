@@ -97,4 +97,4 @@ The disk is made in a folder called `oberon`, beside the program.
 
 ## What now?
 
-Hold the mouse's middle button, or the Alt key, over `Hilbert.Draw` in the text called System.Tool, and let go. `usage.md` has the rest.
+Put the pointer on `Hilbert.Draw` in the text called System.Tool, and turn the mouse's wheel one notch, or hold Shift and click the left button. (Either is the middle button, which will do too.) `usage.md` has the rest.

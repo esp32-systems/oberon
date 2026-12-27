@@ -1,5 +1,13 @@
 # Changes
 
+## Since version 1.0
+
+- Turning the mouse's wheel is a click of its middle button, and so is Shift and the left button, as well as Alt (the owner, 27th December 2026).
+- **1024 x 768 can be seen whole and sharp**, on a display of 1152 x 864 : "On 1152 x 864" in the menu, or `-shown tall`. The owner's monitor shows that size.
+- `control.py shot` works with a display of any size.
+- `usage.md` says how to compile a text : what `@` means is the selection, not the star.
+- **The debugger's keys are the same in every one of these emulators.** Up and Down move its memory, and Escape runs it. They are all in `documents/usage.md`.
+
 ## 27th December 2026 : version 1.0
 
 - **The first version.** The computer of Project Oberon (2013), with its ROM and a disk, a screen of 1280 x 720 or 1024 x 768, up to 8MB, the serial port, a menu and a debugger.

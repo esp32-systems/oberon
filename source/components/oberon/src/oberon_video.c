@@ -12,8 +12,9 @@
 //      Each dot is a bit, and the lowest is the one on the left. 1 is white, or black if switch 7 is on, as it is here to
 //      start with : Oberon writes with 1s. The bottom line is first.
 //
-//      The display is 1280 x 720. The picture is that size too, or the real one's 1024 x 768, which can be seen in two ways :
-//      a dot for each dot, less 48 lines (it moves to where the pointer is) ; or all of it, at 960 x 720, with greys.
+//      The display is 1280 x 720. The picture is that size too, or the real one's 1024 x 768, which can be seen in three ways :
+//      a dot for each dot, less 48 lines (it moves to where the pointer is) ; all of it, at 960 x 720, with greys ; or all of
+//      it, a dot for each dot, if the display is 1152 x 864 instead. The board can't change that without starting again.
 //
 //      What was last drawn is kept, and only what isn't the same is drawn. On the board the other core does it, and the CPU
 //      goes on.
@@ -25,11 +26,15 @@
 #include "display_module.h"
 #include "oberon_module.h"
 
-#define MOST_WORDS          (DSP_WIDTH / 32)                                        // In a line
+#define MOST_WORDS          (DSP_MOST_WIDTH / 32)                                       // In a line
 #define MOST_LINES          (VID_REAL_HEIGHT)
 #define PART                (128)                                                   // Dots that are drawn together, as DSPRowOutput() likes it
 #define PART_WORDS          (PART / 32)
 #define WHOLE_WIDTH         (960)
+#define TALL_WIDTH          (1152)
+#define TALL_HEIGHT         (864)
+#define USUAL_WIDTH         (1280)
+#define USUAL_HEIGHT        (720)
 #define EDGE                (8)                                                     // It moves when the pointer is this near
 #define LEVELS              (257)                                                   // From black to white, with greys
 
@@ -72,16 +77,23 @@ static uint32_t _Compare(int y) {
     return parts;
 }
 
-static void _DrawExact(int y,int to,uint32_t parts,int left) {                      // A line, dot for dot
+//
+//      A line, dot for dot. DSPRowOutput() likes whole PARTs of the display. If the picture's edge isn't at one, a bit more is
+//      drawn each side, which is the picture or black.
+//
+static void _DrawExact(int y,int to,uint32_t parts,int left) {
     const uint32_t *from = drawn + y * MOST_WORDS;
     const int first = __builtin_ctz(parts),last = 31 - __builtin_clz(parts);
+    const int more = left % PART / 32,start = first * PART_WORDS - more,end = (last + 1) * PART_WORDS + more;
+    const int x = (left + start * 32) * DSP_BYTES_PER_PIXEL;
     uint8_t *row = DSPRowBuffer();
-    uint32_t *p = (uint32_t *)(row + (left + first * PART) * DSP_BYTES_PER_PIXEL);
-    for (int i = first * PART_WORDS;i < (last + 1) * PART_WORDS;i++) {
+    uint32_t *p = (uint32_t *)(row + x);
+    for (int i = start;i < end;i++) {
+        if (i < 0 || i >= width / 32) { memset(p,0,32 * DSP_BYTES_PER_PIXEL);p += 8 * 3;continue; }
         uint32_t d = from[i];
         for (int n = 0;n < 8;n++,d >>= 4) { const uint32_t *four = nibbles[d & 15];*p++ = four[0];*p++ = four[1];*p++ = four[2]; }
     }
-    DSPRowOutput(row,(left + first * PART) * DSP_BYTES_PER_PIXEL,(last + 1 - first) * PART * DSP_BYTES_PER_PIXEL,to,1);
+    DSPRowOutput(row,x,(end - start) * 32 * DSP_BYTES_PER_PIXEL,to,1);
 }
 
 static inline int _Dot(const uint32_t *line,int x) { return (line[x >> 5] >> (x & 31)) & 1; }
@@ -108,6 +120,8 @@ static void _DrawWhole(int to) {
     DSPRowOutput(row,0,DSP_STRIDE,to,1);
 }
 
+static inline int _Down(void) { return (height < DSP_HEIGHT) ? (DSP_HEIGHT - height) / 2 : 0; }// Black lines above it
+
 static void _Clear(void) {
     for (int y = 0;y < DSP_HEIGHT;y++) { uint8_t *row = DSPRowBuffer();memset(row,0,DSP_STRIDE);DSPRowOutput(row,0,DSP_STRIDE,y,1); }
 }
@@ -116,6 +130,7 @@ static void _DrawAll(void) {
     static uint8_t changed[MOST_LINES + 1];
     static uint32_t lastAddress = 0;
     static int lastWidth = 0,lastShown = -1;
+    if (width > DSP_WIDTH) return;                                                  // (The display's size is about to change.)
     bool all = redraw;
     redraw = false;
     if (all) _MakeColours();
@@ -134,17 +149,17 @@ static void _DrawAll(void) {
         if (wanted > height - DSP_HEIGHT) wanted = height - DSP_HEIGHT;
     }
     if (wanted != top) { top = wanted;all = true; }
-    const int left = (DSP_WIDTH - width) / 2;
+    const int left = (DSP_WIDTH - width) / 2,down = _Down(),lines = (height < DSP_HEIGHT) ? height : DSP_HEIGHT;
     const uint32_t every = (1u << (width / PART)) - 1;
     if (isWhole) {
         for (int i = 0;i < height;i++) changed[i] = _Compare(i) != 0;
         for (int i = 0;i < DSP_HEIGHT;i++) if (all || changed[i * 16 / 15] || changed[i * 16 / 15 + 1]) _DrawWhole(i);
         return;
     }
-    for (int i = 0;i < DSP_HEIGHT;i++) {
+    for (int i = 0;i < lines;i++) {
         uint32_t parts = _Compare(top + i);
         if (all) parts = every;
-        if (parts != 0) _DrawExact(top + i,i,parts,left);
+        if (parts != 0) _DrawExact(top + i,down + i,parts,left);
     }
 }
 
@@ -187,12 +202,22 @@ int VIDGetScreen(void) { return screen; }
 void VIDSetScreen(int which) { screen = which; }
 int VIDGetShown(void) { return shown; }
 void VIDSetShown(int which) { shown = which;redraw = true; }
+
+static bool _IsTall(void) { return screen == SCREEN_REAL && shown == SHOWN_TALL; }
+bool VIDDisplayIsRight(void) { return DSP_HEIGHT == (_IsTall() ? TALL_HEIGHT : USUAL_HEIGHT); }
+bool VIDChooseDisplay(void) {
+    if (VIDDisplayIsRight()) return true;
+    VIDFlush();
+    redraw = true;
+    return _IsTall() ? DSPSetMode(TALL_WIDTH,TALL_HEIGHT) : DSPSetMode(USUAL_WIDTH,USUAL_HEIGHT);
+}
+
 int VIDGetColours(void) { return colours; }
 void VIDSetColours(int which) { colours = which;redraw = true; }
 
 void VIDToMachine(int *x,int *y) {
     if (height > DSP_HEIGHT && shown == SHOWN_WHOLE) { *x = (*x - (DSP_WIDTH - WHOLE_WIDTH) / 2) * 16 / 15;*y = *y * 16 / 15;return; }
-    *x -= (DSP_WIDTH - width) / 2;*y += top;
+    *x -= (DSP_WIDTH - width) / 2;*y += top - _Down();
 }
 
 bool VIDPixel(int x,int y) {

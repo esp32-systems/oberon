@@ -14,7 +14,7 @@
 //          -disk <file>        The disk, on the storage : .dsk or .img
 //          -memory <n>         1, 2, 4 or 8 megabytes
 //          -screen <which>     full (1280 x 720) or real (1024 x 768)
-//          -shown <which>      exact or whole : how 1024 x 768 is shown
+//          -shown <which>      exact, whole or tall : how 1024 x 768 is shown
 //          -serial             Start from the serial port, and not the disk
 //          -turbo              The CPU as fast as it will go
 //          -translated         Run the board's translated code, by an emulator of its instructions : a test, and slow
@@ -46,7 +46,16 @@ static int speed = -1;
 static uint32_t framesWanted = 0;
 static const char *pictureFile = NULL,*dumpFile = NULL,*typeText = NULL;
 
+static void _DisplayOptions(void) {                                                 // Those that its size depends on
+    for (int i = 0;i + 1 < COMArgumentCount();i++) {
+        const char *option = COMArgument(i),*value = COMArgument(i + 1);
+        if (strcmp(option,"-screen") == 0) VIDSetScreen((value[0] == 'r') ? SCREEN_REAL : SCREEN_FULL);
+        if (strcmp(option,"-shown") == 0) VIDSetShown((value[0] == 'w') ? SHOWN_WHOLE : (value[0] == 't') ? SHOWN_TALL : SHOWN_EXACT);
+    }
+}
+
 static void _Options(void) {
+    _DisplayOptions();
     for (int i = 0;i < COMArgumentCount();i++) {
         const char *option = COMArgument(i),*value = COMArgument(i + 1);
         #ifdef CPU_DEBUGGER
@@ -59,8 +68,6 @@ static void _Options(void) {
         if (strcmp(option,"-serial") == 0) MCHSetSwitches(MCHGetSwitches() | SWITCH_LINE);
         if (value == NULL) continue;
         if (strcmp(option,"-memory") == 0) MEMSetMegabytes(atoi(value));
-        if (strcmp(option,"-screen") == 0) VIDSetScreen((value[0] == 'r') ? SCREEN_REAL : SCREEN_FULL);
-        if (strcmp(option,"-shown") == 0) VIDSetShown((value[0] == 'w') ? SHOWN_WHOLE : SHOWN_EXACT);
         if (strcmp(option,"-speed") == 0) speed = atoi(value);
         if (strcmp(option,"-frames") == 0) framesWanted = atoi(value);
         if (strcmp(option,"-screenshot") == 0) pictureFile = value;
@@ -117,6 +124,9 @@ static void _DebuggerReset(void) { MCHReset(true); }
 
 int MAINPROGRAM(void) {
     STGInitialise();
+    SETLoadDisplay();
+    _DisplayOptions();
+    VIDChooseDisplay();
     DSPInitialise();
     HIDInitialise();
     if (!MCHInitialise()) { LOG("Not enough memory");return 1; }

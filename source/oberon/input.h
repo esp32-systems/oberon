@@ -19,3 +19,4 @@ void INPUpdate(void);                                                           
 void INPRestart(void);                                                              // Turn it off and on
 bool INPStart(const char *name);                                                    // With this disk
 void INPHoldButtons(int buttons);                                                   // As if the mouse's were down (control.py)
+void INPTurnWheel(int clicks);                                                      // And its wheel

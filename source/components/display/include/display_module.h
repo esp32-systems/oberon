@@ -2,7 +2,7 @@
 // *******************************************************************************************
 //
 //      Name :      display_module.h
-//      Purpose :   Display : the board's HDMI output, a 1280 x 720 60Hz RGB888 frame buffer.
+//      Purpose :   Display : the board's HDMI output, a 60Hz RGB888 frame buffer, 1280 x 720 or 1152 x 864.
 //      Date :      11th December 2026
 //      Author :    Paul Robson (paul@robsons.org.uk) and claude.ai
 //
@@ -15,11 +15,18 @@
 
 #include "common_module.h"
 
-#define DSP_WIDTH           (1280)                                                  // Pixels across
-#define DSP_HEIGHT          (720)                                                   // Lines down
+typedef struct {
+    int width,height;
+} DSPMODE;
+extern DSPMODE dspMode;
+#define DSP_MOST_WIDTH      (1280)                                                  // The widest that it can be
+#define DSP_WIDTH           (dspMode.width)                                         // Pixels across
+#define DSP_HEIGHT          (dspMode.height)                                        // Lines down
 #define DSP_BYTES_PER_PIXEL (3)                                                     // RGB888 : blue, green, red in memory.
 #define DSP_STRIDE          (DSP_WIDTH * DSP_BYTES_PER_PIXEL)                       // Bytes from one line to the next.
 
+bool DSPSetMode(int width,int height);                                              // 1280 x 720, or 1152 x 864. On the board, before it is
+                                                                                    // started ; the PC can change. false : it can't be
 void DSPSetRefresh(int hertz);                                                      // (Board) 50 or 60, before it is started
 int DSPGetRefresh(void);
 bool DSPGetSync(uint64_t *at,uint32_t *period);                                     // When its last frame began, and how long
