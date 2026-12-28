@@ -1,5 +1,9 @@
 # Changes
 
+## Not released yet
+
+- **On the SD card, everything is in `/oberon`** : the ROMs in `/oberon/system`, which were in `/roms`. Move yours, or it won't find them.
+
 ## 28th December 2026 : version 1.1
 
 - **Shift-Pause goes to the launcher's menu**, and so does Ctrl-Alt-AltGr with Shift, on a board that has the launcher.

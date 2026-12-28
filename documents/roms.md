@@ -20,4 +20,4 @@ The ROM is from `RISC5Verilog.zip` at http://www.projectoberon.net/zip/. The dis
 ## Using others
 
 - **Another disk** : put it on the SD card, and choose it in the menu. Wirth's own, `RISC.img`, is in http://www.projectoberon.net/zip/RISCimg.zip. It draws at 1024 x 768, and the emulator then shows that.
-- **Another ROM** : `/roms/oberon/prom.mem` on the SD card is used, if it is there. It has 512 words, each 8 hex digits, as this one does.
+- **Another ROM** : `/oberon/system/prom.mem` on the SD card is used, if it is there. It has 512 words, each 8 hex digits, as this one does.
