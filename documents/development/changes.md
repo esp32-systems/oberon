@@ -2,7 +2,7 @@
 
 ## 28th December 2026 : version 1.1
 
-- **Shift-Pause goes to the launcher's menu**, on a board that has the launcher.
+- **Shift-Pause goes to the launcher's menu**, and so does Ctrl-Alt-AltGr with Shift, on a board that has the launcher.
 - Turning the mouse's wheel is a click of its middle button, and so is Shift and the left button, as well as Alt (the owner, 27th December 2026).
 - **1024 x 768 can be seen whole and sharp**, on a display of 1152 x 864 : "On 1152 x 864" in the menu, or `-shown tall`. The owner's monitor shows that size.
 - `control.py shot` works with a display of any size.
