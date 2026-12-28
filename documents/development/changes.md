@@ -3,6 +3,7 @@
 ## 28th December 2026 : version 1.2
 
 - **On the SD card, everything is in `/oberon`** : the ROMs in `/oberon/system`, which were in `/roms`. Move yours, or it won't find them.
+- **The menu's lists start in `/oberon`**, if it is there and nothing has been chosen yet, and not at the top of the card.
 
 ## 28th December 2026 : version 1.1
 
