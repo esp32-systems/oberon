@@ -1,6 +1,6 @@
 # Changes
 
-## Not released yet
+## 28th December 2026 : version 1.2
 
 - **On the SD card, everything is in `/oberon`** : the ROMs in `/oberon/system`, which were in `/roms`. Move yours, or it won't find them.
 
