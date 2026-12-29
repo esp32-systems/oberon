@@ -28,7 +28,7 @@ extern const uint8_t oberonROM[],oberonROMEnd[];
 __asm__(SECTION ".global oberonDisk\n.global oberonDiskEnd\n.balign 4\noberonDisk:\n.incbin \"" OBERON_DISK_FILE "\"\noberonDiskEnd:\n.byte 0\n.balign 4\n.text\n");
 extern const uint8_t oberonDisk[],oberonDiskEnd[];
 
-#define OWN                 "/oberon/system/prom.mem"
+#define OWN                 STG_ROMS "oberon/prom.mem"
 #define MOST                (8 * 1024)                                              // Of a .mem file
 
 const uint8_t *ROMGetDisk(int *size) { *size = oberonDiskEnd - oberonDisk;return oberonDisk; }

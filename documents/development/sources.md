@@ -22,7 +22,7 @@ The framework is `ti99-4a`'s, and the shared parts are `components`'. `risc5` an
 | `display/src/lt8912b.c`, `esp_lcd_lt8912b.h` | Espressif's HDMI bridge driver, Apache 2.0 |
 | `common/src/font.c` | From the Neo6502 firmware, MIT |
 | `storage/src/usbkey.c` | By Veselin Sladkov and the owner. It has no licence notice |
-| `oberon/system` | Project Oberon's ROM and disk : `../roms.md` |
+| `systems/roms/oberon` | Project Oberon's ROM and disk : `../roms.md` |
 | TinyUSB, ESP-IDF | Downloaded when building |
 
 **The licence is MIT** (`LICENSE`), with the parts by others in `NOTICE`.

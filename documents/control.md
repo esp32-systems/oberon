@@ -24,7 +24,7 @@ Numbers are in hex (`$` or `0x` may go before them, `#` for decimal), but counts
 | `rm <file> ...` | delete files, or empty directories |
 | `mv <old> <new>` | rename a file |
 | `mkdir <dir>` | make a directory |
-| `roms [local dir]` | put the ROMs in /oberon/system (from build/roms/oberon) |
+| `roms [local dir]` | put the ROMs in /systems/roms/oberon (from build/roms/oberon) |
 
 ## Disks, tapes and cartridges
 
