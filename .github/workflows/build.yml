@@ -97,7 +97,7 @@ jobs:
         run: |
           cd oberon && ./oberon.exe --help
           mkdir card && ./oberon.exe -storage card -headless -speed 0 -frames 200 -screenshot picture.ppm
-          ls -l card/oberon/oberon.dsk
+          ls -l card/software/oberon/oberon.dsk
           python -c "d = open('picture.ppm','rb').read()[-2764800:]; n = d.count(0) // 3; print(n,'black dots'); exit(not 15000 < n < 60000)"
 
   board:
