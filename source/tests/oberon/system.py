@@ -102,7 +102,7 @@ def PartTwo(work,program,source,Check):
     import oberondisk
     card = os.path.join(work,"card")
     os.mkdir(card)
-    usual = os.path.join(card,"oberon/oberon.dsk")
+    usual = os.path.join(card,"software/oberon/oberon.dsk")
     made = os.path.join(source,"components/oberon/system/Oberon-2020-08-18.dsk")
 
     code,first,memory = Batch(program,card,200)

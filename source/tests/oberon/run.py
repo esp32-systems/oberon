@@ -59,7 +59,7 @@ def PartOne(work):
     parts = os.path.join(SOURCE,"components")
     files = [ os.path.join(HERE,"cpu.c"),os.path.join(SOURCE,"runtime/source/rv32.c") ] + glob.glob(os.path.join(parts,"risc5/src/*.c"))
     r = subprocess.run([ "gcc","-O2","-Wall","-Wno-unused-function","-DRUNTIME" ] + [ "-I" + os.path.join(SOURCE,d) for d in
-                       ("components/risc5/include","components/common/include","runtime/include") ] + files + [ "-o",os.path.join(work,"cpu") ])
+                       ("components/risc5/include","shared/systems/common/include","runtime/include") ] + files + [ "-o",os.path.join(work,"cpu") ])
     if r.returncode != 0: sys.exit("The CPU's test can't be compiled")
     dice = random.Random(2013)
     A,B,C = 1 << 24,2 << 20,3
