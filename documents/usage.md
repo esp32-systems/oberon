@@ -56,7 +56,7 @@ The emulator has some for itself :
 
 | | |
 | --- | --- |
-| Print Screen | The menu |
+| Ctrl-F11 | The menu |
 | Scroll Lock | The debugger |
 | Ctrl-Escape | Turn it off and on. What wasn't stored is lost |
 | Pause | Its reset button : Oberon starts again, but what is in the memory stays. For a program that won't stop |
@@ -124,7 +124,7 @@ On the board it is the UEXT connector, at 3.3V : pin 3 sends, pin 4 receives, an
 
 ## Controlling it from the PC
 
-`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. [control.md](control.md) has all its commands, as `-h` does.
+`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. In the Windows and Linux downloads it is beside the emulator, as `control.py`, and needs Python 3. [control.md](control.md) has all its commands, as `-h` does.
 
 ```
 control.py shot                          save the display, as shot.png
