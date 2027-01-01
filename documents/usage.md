@@ -104,6 +104,8 @@ It needs a C compiler, CMake and SDL3. The pointer is the PC's own. What is copi
 
 | | |
 | --- | --- |
+| `<file>` | Start this file, from anywhere on the PC. It can be before or after the options |
+| `-start <file>` | Start one that is on the storage |
 | `-disk <path>` | The disk, on the storage |
 | `-memory <n>` | 1, 2, 4 or 8 megabytes |
 | `-screen <s>` `-shown <s>` | `full` or `real`, and `exact`, `whole` or `tall` (on a display of 1152 x 864) |
