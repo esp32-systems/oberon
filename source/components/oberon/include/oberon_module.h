@@ -100,7 +100,7 @@ bool CRDFlush(void);                                                            
 bool CRDIsBusy(void);                                                               // Something is still to be written
 bool CRDNew(char *name,int size);                                                   // A new disk, as the one that comes with this
 bool CRDMakeUsual(void);                                                            // The usual one, if there isn't one yet
-#define CRD_USUAL           "/oberon/oberon.dsk"
+#define CRD_USUAL           "/software/oberon/oberon.dsk"
 
 // oberon_input.c
 void INTReset(void);

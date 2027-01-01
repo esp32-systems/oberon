@@ -9,7 +9,7 @@ Oberon's disk is a file on the SD card, or on the PC in the storage directory. I
 | `.dsk` | The files of one Oberon disk. It gets longer as it is used, up to 64MB. This is what the emulator makes |
 | `.img` | A whole card, as is made for the real computer. `RISCimg.zip` at projectoberon.net has one. It has to be complete, 256MB or more |
 
-The first time that it starts, the emulator makes `/oberon/oberon.dsk`. "Disk" in the menu puts another one in, and "New disk" makes one more. If you damage a disk, delete the file and it is made again, as it was.
+The first time that it starts, the emulator makes `/software/oberon/oberon.dsk`. "Disk" in the menu puts another one in, and "New disk" makes one more. If you damage a disk, delete the file and it is made again, as it was.
 
 **Oberon only keeps what you store** : `Edit.Store`, in a text's title. That is written to the real card within a second, and the board's LED flashes while it is. Then it can be turned off.
 

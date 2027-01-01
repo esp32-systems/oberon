@@ -29,7 +29,7 @@ FLAGS = ("FL","NZCV")
 ADDRESS_DIGITS = 6
 LOAD_AT = None
 TYPING = None                                                                   # It says how many are left
-START_DIRECTORY = "/oberon"
+START_DIRECTORY = "/software/oberon"
 DRIVES = { "0":"0" }
 
 SETTINGS = { "memory":"1, 2, 4 or 8 megabytes, when it restarts","screen":"0 is 1280 x 720, 1 is 1024 x 768, when it restarts",

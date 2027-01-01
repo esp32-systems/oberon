@@ -78,7 +78,7 @@ The emulator has some for itself :
 
 ## The menu
 
-Arrow keys move and change, and Return chooses. What you choose is kept in `oberon.cfg`, which is in `/oberon` on the board. In a list, a letter goes to the next name that starts with it.
+Arrow keys move and change, and Return chooses. What you choose is kept in `oberon.cfg`, which is in `/software/oberon` on the board. In a list, a letter goes to the next name that starts with it.
 
 - **Restart** and **Reset button** are Ctrl-Escape and Pause.
 - **Disk** : put another one in, and restart. **New disk** makes a new copy of the one that came with it, called `disk1.dsk` and so on. See `files.md`.
@@ -87,7 +87,7 @@ Arrow keys move and change, and Return chooses. What you choose is kept in `ober
 - **1024 x 768 is shown** : how it is fitted on the display, which usually has only 720 lines.
     - "Dot for dot" is sharp, and the picture moves up or down by 48 lines when the pointer goes to the bottom or top.
     - "All of it" is a little smaller, and softer.
-    - "On 1152 x 864" is all of it, and sharp, with a black border. The display itself changes to 1152 x 864 at 60Hz, so your monitor has to be able to show that. It needs a restart, and on the board the whole program starts again. If the monitor stays blank, take the card out, and delete `/oberon/oberon.cfg` on another computer.
+    - "On 1152 x 864" is all of it, and sharp, with a black border. The display itself changes to 1152 x 864 at 60Hz, so your monitor has to be able to show that. It needs a restart, and on the board the whole program starts again. If the monitor stays blank, take the card out, and delete `/software/oberon/oberon.cfg` on another computer.
 - **Colours** and **Background** are how the dots look. Oberon has only two colours.
 - **Memory** : 1MB is the real one's. It needs a restart.
 - **CPU** : "Turbo" gives it all the time that there is. Compiling is quicker.

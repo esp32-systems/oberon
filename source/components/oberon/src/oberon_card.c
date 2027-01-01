@@ -210,9 +210,9 @@ static bool _Make(char *name) {
 bool CRDNew(char *name,int size) {
     FSOBJECTINFO info;
     if (!STGIsAvailable()) return false;
-    FSCreateDirectory("/oberon");
+    FSCreateDirectory("/software"),FSCreateDirectory("/software/oberon");
     for (int i = 1;i < 100;i++) {
-        snprintf(name,size,"/oberon/disk%d.dsk",i);
+        snprintf(name,size,"/software/oberon/disk%d.dsk",i);
         if (FSStatus(name,&info) < 0) return _Make(name) && CRDInsert(name);
     }
     return false;
@@ -223,7 +223,7 @@ bool CRDMakeUsual(void) {
     char name[] = CRD_USUAL;
     if (!STGIsAvailable()) return false;
     if (FSStatus(name,&info) >= 0) return true;
-    FSCreateDirectory("/oberon");
+    FSCreateDirectory("/software"),FSCreateDirectory("/software/oberon");
     LOG("Making %s",name);
     return _Make(name);
 }

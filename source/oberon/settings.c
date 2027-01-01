@@ -25,8 +25,8 @@
 #define DIRECTORY       "/"
 #define FILE_NAME       "/oberon.cfg"
 #else
-#define DIRECTORY       "/oberon"
-#define FILE_NAME       "/oberon/oberon.cfg"                                        // The rest of the card is for other things.
+#define DIRECTORY       "/software/oberon"
+#define FILE_NAME       "/software/oberon/oberon.cfg"                               // The rest of the card is for other things.
 #endif
 #define FILE_SIZE       (1024)                                                      // The most that is read
 
@@ -112,7 +112,7 @@ bool SETSave(void) {
     for (int i = 0;i < SETTINGS;i++) size += snprintf(data + size,sizeof(data) - size,"%s %d\n",settings[i].name,settings[i].get());
     size += snprintf(data + size,sizeof(data) - size,"disk %s\n",CRDWhere()[0] ? CRDWhere() : "-");
     if (size >= (int)sizeof(data)) return false;
-    if (STGIsAvailable()) FSCreateDirectory(DIRECTORY);                             // A new card hasn't got it.
+    if (STGIsAvailable()) FSCreateDirectory("/software"),FSCreateDirectory(DIRECTORY); // A new card hasn't got it.
     const int32_t h = STGIsAvailable() ? FSOpenMode(FILE_NAME,FSMODE_WRITE | FSMODE_CREATE) : -1;
     if (h < 0) return false;
     const bool ok = FSWrite(h,data,size) == size;
